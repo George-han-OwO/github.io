@@ -12,14 +12,25 @@
     <link rel="icon" href="User_/avatar.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css?v=20261128-glass" />
     <link rel="stylesheet" href="music-player.css?v=20261128-glass" />
+    <link rel="stylesheet" href="endfield.css?v=20261128-endfield" />
     <script src="script.js?v=20261128-glass" defer></script>
     <script src="music-config.js?v=20261003-mobile-audio" defer></script>
     <script src="music-player.js?v=20261003-mobile-audio" defer></script>
+    <script src="endfield.js?v=20261128-endfield" defer></script>
   </head>
   <body>
+    <div class="boot" id="boot" aria-hidden="true">
+      <i class="bk-h"></i><i class="bk-v"></i>
+      <div class="boot-mark">GH<span>.</span><small>GEORGE HAN · PERSONAL SITE</small></div>
+      <div class="bk-bar"><div class="bk-track"><i id="bootFill"></i></div>
+        <div class="bk-meta"><span>LOADING ~ <b id="bootPct">00</b></span><span>CODE. CREATE. PLAY.</span></div></div>
+      <div class="bk-copy">© GEORGE · GH.</div>
+    </div>
+    <div class="shutter" id="shutter" aria-hidden="true"><i class="sh-edge"></i><div class="sh-text"><b id="shIdx">02</b><span id="shLabel">ABOUT</span><em id="shZh">关于我</em></div></div>
+    <div class="hud-rail" id="hudRail" aria-hidden="true"><i class="hr-line"></i><div class="hr-num" id="hrNum"><b>00</b><span>/ 04</span></div><div class="hr-label" id="hrLabel">HOME<em>首页</em></div></div>
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="site-header">
       <nav class="nav container" aria-label="主导航">
@@ -28,10 +39,10 @@
           <span></span><span></span>
         </button>
         <ul class="nav-menu" id="nav-menu">
-          <li><a class="nav-link" href="#home" aria-current="location">首页</a></li>
-          <li><a class="nav-link" href="#about">关于我</a></li>
-          <li><a class="nav-link" href="#works">作品</a></li>
-          <li><a class="nav-link" href="#games">游戏世界</a></li>
+          <li><a class="nav-link" href="#home" aria-current="location">首页<small class="nl-en">HOME</small></a></li>
+          <li><a class="nav-link" href="#about">关于我<small class="nl-en">ABOUT</small></a></li>
+          <li><a class="nav-link" href="#works">作品<small class="nl-en">WORKS</small></a></li>
+          <li><a class="nav-link" href="#games">游戏世界<small class="nl-en">GAMES</small></a></li>
           <li><a class="nav-link nav-cta" href="#contact">联系我 <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
@@ -93,6 +104,7 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" id="home">
+        <div class="marquee" aria-hidden="true"><div><span>GEORGE HAN</span><span>GEORGE HAN</span></div></div>
         <div class="container hero-inner">
           <div class="hero-text">
             <p class="kicker">HELLO, WORLD. I'M</p>
