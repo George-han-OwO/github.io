@@ -167,3 +167,43 @@
 .music-box.is-compact.is-expanded { gap: 14px; padding: 10px 10px 10px 12px; }
 .music-box.is-compact.is-expanded .music-info { width: min(190px, calc(100vw - 190px)); opacity: 1; }
 .music-artwork { cursor: pointer; }
+
+/* ===== 扁长条版本 ===== */
+.music-box { gap: 12px; padding: 7px 7px 7px 9px; }
+.music-artwork { width: 62px; height: 38px; }
+.music-sleeve { width: 38px; height: 38px; border-radius: 9px; }
+.music-record { width: 36px; height: 36px; left: 16px; top: 1px; }
+.music-box.is-active .music-record { left: 24px; }
+.music-record-label { width: 14px; height: 14px; }
+.music-record-label span { font-size: 4.5px; }
+.music-record-label small { display: none; }
+.music-cover-fallback { font-size: 16px; }
+.music-info { display: flex; align-items: center; gap: 16px; width: 480px; }
+.music-text { flex: 1 1 auto; min-width: 0; }
+.music-text > p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.music-kicker { font-size: 9px; line-height: 1.3; }
+.music-kicker .music-source { margin-left: 6px; font: 400 9px var(--sans, sans-serif); letter-spacing: 0; color: #8fa0b0; }
+.music-line { font-size: 11px; line-height: 1.4; color: #c3ccd6; }
+.music-line .music-title { font: 700 13px var(--sans, sans-serif); color: #fff; margin-right: 4px; }
+.music-timeline { flex: 0 0 150px; margin: 0; gap: 6px; }
+.music-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.music-play { width: 38px; height: 38px; }
+.music-play svg { width: 15px; height: 15px; }
+.music-box.is-compact { gap: 8px; padding: 5px 5px 5px 7px; }
+.music-box.is-compact:hover,
+.music-box.is-compact:has(:focus-visible),
+.music-box.is-compact.is-expanded { gap: 12px; padding: 7px 7px 7px 9px; }
+.music-box.is-compact:hover .music-info,
+.music-box.is-compact:has(:focus-visible) .music-info { width: 480px; }
+@media (max-width: 700px) {
+  .music-info, .music-box.is-compact.is-expanded .music-info,
+  .music-box.is-compact:hover .music-info { width: min(250px, calc(100vw - 150px)); }
+  .music-timeline { display: none; }
+  .music-kicker .music-source { display: none; }
+}
+
+/* 让开白子：和首页勾线图重叠时，整条滑到屏幕右边，只留一小截把手；点 / 悬停把手拉回来 */
+.music-widget .music-box { transition: gap 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.music-widget.is-tucked:not(.is-peek) .music-box { transform: translateX(calc(100% + var(--edge, 24px) - 18px)); }
+.music-widget.is-tucked:not(.is-peek) .music-box { box-shadow: -6px 0 18px -6px rgba(75, 207, 255, 0.55); }
+@media (prefers-reduced-motion: reduce) { .music-widget .music-box { transition: none; } }
