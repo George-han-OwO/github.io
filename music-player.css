@@ -201,3 +201,9 @@
   .music-timeline { display: none; }
   .music-kicker .music-source { display: none; }
 }
+
+/* 让开白子：和首页勾线图重叠时，整条滑到屏幕右边，只留一小截把手；点 / 悬停把手拉回来 */
+.music-widget .music-box { transition: gap 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.music-widget.is-tucked:not(.is-peek) .music-box { transform: translateX(calc(100% + var(--edge, 24px) - 18px)); }
+.music-widget.is-tucked:not(.is-peek) .music-box { box-shadow: -6px 0 18px -6px rgba(75, 207, 255, 0.55); }
+@media (prefers-reduced-motion: reduce) { .music-widget .music-box { transition: none; } }

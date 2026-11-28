@@ -108,9 +108,44 @@
     box.classList.toggle("is-scrolling", Math.abs(delta) > 1);
     clearTimeout(onScroll.idle);
     onScroll.idle = setTimeout(() => box.classList.remove("is-scrolling"), 180);
+    if (Math.abs(delta) > 40) widget?.classList.remove("is-peek");
+    updateTuck();
     lastY = y;
     ticking = false;
   }
+  // 让开首页的白子：播放条原位和勾线图重叠时滑到右边缘，只露出把手
+  const widget = box.closest(".music-widget");
+  const art = document.querySelector(".hero-art");
+  function homeRect() {
+    const r = box.getBoundingClientRect();
+    const tf = getComputedStyle(box).transform;
+    const t = new DOMMatrixReadOnly(tf === "none" ? undefined : tf);
+    return { left: r.left - t.m41, right: r.right - t.m41, top: r.top - t.m42, bottom: r.bottom - t.m42 };
+  }
+  function updateTuck() {
+    if (!widget || !art) return;
+    const a = art.getBoundingClientRect();
+    const h = homeRect();
+    const pad = 8;
+    const overlap = a.width > 0 && a.left < h.right + pad && a.right > h.left - pad && a.top < h.bottom + pad && a.bottom > h.top - pad;
+    widget.style.setProperty("--edge", `${Math.max(0, window.innerWidth - h.right)}px`);
+    widget.classList.toggle("is-tucked", overlap);
+    if (!overlap) widget.classList.remove("is-peek");
+  }
+  widget?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && widget.classList.contains("is-tucked")) widget.classList.add("is-peek"); });
+  widget?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") widget.classList.remove("is-peek"); });
+  widget?.addEventListener("click", (e) => {
+    if (widget.classList.contains("is-tucked") && !widget.classList.contains("is-peek")) {
+      widget.classList.add("is-peek");
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  box.addEventListener("focusin", () => widget?.classList.add("is-peek"));
+  window.addEventListener("resize", updateTuck);
+  window.addEventListener("load", updateTuck);
+  requestAnimationFrame(updateTuck);
+
   // 手机上默认是小胶囊，点封面展开 / 收起
   if (mobile.matches) box.classList.add("is-compact");
   mobile.addEventListener("change", () => box.classList.toggle("is-compact", mobile.matches || window.scrollY > 120));
