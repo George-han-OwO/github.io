@@ -44,7 +44,6 @@
 .hud-rail .hr-num span { font: 400 10px var(--mono); color: rgba(255, 255, 255, 0.5); letter-spacing: 0.1em; }
 .hud-rail .hr-label { position: absolute; top: calc(44% + 56px); right: 18px; writing-mode: vertical-rl; font: 600 10px var(--mono); letter-spacing: 0.3em; color: var(--accent-soft); }
 .hud-rail .hr-label em { font-style: normal; font-family: var(--sans); letter-spacing: 0.2em; margin-top: 8px; color: rgba(255, 255, 255, 0.5); }
-@media (min-width: 1180px) { .music-widget { right: 80px; } }
 
 /* 背景巨字：首页底部描边超大英文缓慢横移 */
 .marquee { position: absolute; left: 0; right: 0; bottom: -3vw; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.08; }
@@ -72,12 +71,3 @@
 }
 @media (max-width: 1100px) and (min-width: 701px) { .nav-link .nl-en { display: none; } }
 
-/* 音乐盒：玻璃质感 + 浅蓝标签（放在 music-player.css 之后才能生效） */
-.music-widget .music-box {
-  background: rgba(20, 30, 44, 0.45);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  backdrop-filter: blur(22px) saturate(170%);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-.music-widget .music-heading-label, .music-widget .music-summary-label > span { color: var(--accent); }
-@media (min-width: 701px) { .music-widget { top: 84px; } }

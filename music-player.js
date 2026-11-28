@@ -87,17 +87,38 @@
     }
   }
 
-  box.open = !mobile.matches;
-  mobile.addEventListener("change", () => { box.open = !mobile.matches; });
-  document.querySelector(".nav-toggle")?.addEventListener("click", () => {
-    if (mobile.matches) box.open = false;
-  });
-  box.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      box.open = false;
-      box.querySelector("summary").focus();
+  // 往下滑：胶囊收成只剩封面 + 黑胶 + 播放键，往回滑或鼠标悬停时展开；唱片随滚动转动
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const record = box.querySelector(".music-record");
+  let lastY = window.scrollY;
+  let spin = 0;
+  let ticking = false;
+  function onScroll() {
+    const y = window.scrollY;
+    const delta = y - lastY;
+    if (mobile.matches) box.classList.add("is-compact");
+    else if (y < 120) box.classList.remove("is-compact");
+    else if (delta > 4) box.classList.add("is-compact");
+    else if (delta < -4) box.classList.remove("is-compact");
+    if (delta > 4) box.classList.remove("is-expanded");
+    if (!reduceMotion && record) {
+      spin += delta * 0.6;
+      record.style.setProperty("--scroll-spin", `${spin}deg`);
     }
-  });
+    box.classList.toggle("is-scrolling", Math.abs(delta) > 1);
+    clearTimeout(onScroll.idle);
+    onScroll.idle = setTimeout(() => box.classList.remove("is-scrolling"), 180);
+    lastY = y;
+    ticking = false;
+  }
+  // 手机上默认是小胶囊，点封面展开 / 收起
+  if (mobile.matches) box.classList.add("is-compact");
+  mobile.addEventListener("change", () => box.classList.toggle("is-compact", mobile.matches || window.scrollY > 120));
+  box.querySelector(".music-artwork")?.addEventListener("click", () => box.classList.toggle("is-expanded"));
+  play.addEventListener("click", () => { if (mobile.matches) box.classList.add("is-expanded"); });
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
 
   function formatTime(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return "0:00";

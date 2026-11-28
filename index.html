@@ -14,11 +14,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css?v=20261129-mobile" />
-    <link rel="stylesheet" href="music-player.css?v=20261128-glass" />
+    <link rel="stylesheet" href="music-player.css?v=20261129-dock" />
     <link rel="stylesheet" href="endfield.css?v=20261129-mobile" />
     <script src="script.js?v=20261128-glass" defer></script>
     <script src="music-config.js?v=20261003-mobile-audio" defer></script>
-    <script src="music-player.js?v=20261003-mobile-audio" defer></script>
+    <script src="music-player.js?v=20261129-dock" defer></script>
     <script src="endfield.js?v=20261128-endfield" defer></script>
   </head>
   <body>
@@ -49,57 +49,32 @@
     </header>
 
     <aside class="music-widget" aria-label="音乐盒">
-      <details class="music-box" id="music-box" open>
-        <summary class="music-toggle" aria-label="展开或收起音乐盒" title="展开或收起音乐盒">
-          <span class="music-summary-label"><span aria-hidden="true">♫</span> 音乐盒</span>
-          <span class="music-summary-compact" aria-hidden="true">
-            <span class="music-summary-art">
-              <span class="music-summary-record"></span>
-              <img src="music/under-bright-lights.jpg" alt="" />
-            </span>
-            <span class="music-summary-track">音乐盒 <span>|</span> Under Bright Lights</span>
-          </span>
-          <span class="music-chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="music-body">
-          <div class="music-artwork" aria-label="歌曲封面与黑胶唱片">
-            <div class="music-record" aria-hidden="true">
-              <div class="music-record-label"><span>GH</span><small>SIDE A</small></div>
-            </div>
-            <div class="music-sleeve">
-              <div class="music-cover-fallback" id="music-cover-fallback">
-                <span class="music-cover-kicker">GEORGE'S SELECTION</span>
-                <span class="music-cover-note" aria-hidden="true">♫</span>
-                <span class="music-cover-caption">让音乐慢慢流动<span>PRESS PLAY & STAY A WHILE</span></span>
-              </div>
-              <img id="music-cover" class="music-cover" alt="" width="118" height="118" hidden />
-            </div>
+      <div class="music-box" id="music-box">
+        <div class="music-artwork" aria-label="歌曲封面与黑胶唱片">
+          <div class="music-record" aria-hidden="true"><div class="music-record-label"><span>GH</span><small>SIDE A</small></div></div>
+          <div class="music-sleeve">
+            <div class="music-cover-fallback" id="music-cover-fallback"><span aria-hidden="true">♫</span></div>
+            <img id="music-cover" class="music-cover" alt="" width="56" height="56" hidden />
           </div>
-          <div class="music-info">
-            <h2 class="music-heading">
-              <span class="music-heading-label" id="music-heading-label">音乐盒</span>
-              <span class="music-divider" aria-hidden="true">|</span>
-              <span class="music-title" id="music-title">Under Bright Lights</span>
-            </h2>
-            <p class="music-artist" id="music-artist">TWERL · Ekko &amp; Sidetrack</p>
-            <p class="music-credit" id="music-credit">feat. Indy Skies</p>
-            <div class="music-controls">
-              <button class="music-play" id="music-play" type="button" aria-label="播放" aria-describedby="music-status" disabled>
-                <svg class="music-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-                <svg class="music-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor" /></svg>
-              </button>
-            <p class="music-status" id="music-status" role="status">播放器加载中…</p>
-            </div>
-            <a class="music-source" id="music-source" href="https://soundcloud.com/nightmoderecs/underbrightlights" target="_blank" rel="noopener noreferrer">NIGHTMODE · 曲目信息</a>
-          </div>
-          <div class="music-timeline">
-            <input class="music-progress" id="music-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" aria-valuetext="0:00 / 3:48" disabled />
-            <div class="music-times"><span id="music-current">0:00</span><span id="music-duration">3:48</span></div>
-          </div>
-          <audio id="music-audio" preload="metadata" hidden></audio>
-          <noscript><p class="music-status">启用 JavaScript 后即可使用音乐盒。</p></noscript>
         </div>
-      </details>
+        <div class="music-info">
+          <p class="music-kicker"><span id="music-heading-label">音乐盒</span> · NOW PLAYING</p>
+          <h2 class="music-heading"><span class="music-title" id="music-title">Under Bright Lights</span></h2>
+          <p class="music-meta"><span class="music-artist" id="music-artist">TWERL · Ekko &amp; Sidetrack</span> <span class="music-credit" id="music-credit">feat. Indy Skies</span></p>
+          <div class="music-timeline">
+            <span id="music-current">0:00</span>
+            <input class="music-progress" id="music-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" aria-valuetext="0:00 / 3:48" disabled />
+            <span id="music-duration">3:48</span>
+          </div>
+          <p class="music-foot"><span class="music-status" id="music-status" role="status">播放器加载中…</span> <a class="music-source" id="music-source" href="https://soundcloud.com/nightmoderecs/underbrightlights" target="_blank" rel="noopener noreferrer">NIGHTMODE · 曲目信息</a></p>
+        </div>
+        <button class="music-play" id="music-play" type="button" aria-label="播放" aria-describedby="music-status" disabled>
+          <svg class="music-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+          <svg class="music-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor" /></svg>
+        </button>
+        <audio id="music-audio" preload="metadata" hidden></audio>
+        <noscript><p class="music-status">启用 JavaScript 后即可使用音乐盒。</p></noscript>
+      </div>
     </aside>
 
     <main id="main" tabindex="-1">

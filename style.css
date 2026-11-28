@@ -168,15 +168,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer .brand { font-size: 16px; }
 .footer a { color: var(--body); }
 
-/* 音乐盒换成玻璃质感 */
-.music-widget { top: 84px; }
-.music-box {
-  background: rgba(20, 30, 44, 0.45);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-  backdrop-filter: blur(22px) saturate(170%);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
 @media (max-width: 960px) {
   .hero { min-height: auto; }
   .hero-inner { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 24px; }
