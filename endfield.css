@@ -44,7 +44,6 @@
 .hud-rail .hr-num span { font: 400 10px var(--mono); color: rgba(255, 255, 255, 0.5); letter-spacing: 0.1em; }
 .hud-rail .hr-label { position: absolute; top: calc(44% + 56px); right: 18px; writing-mode: vertical-rl; font: 600 10px var(--mono); letter-spacing: 0.3em; color: var(--accent-soft); }
 .hud-rail .hr-label em { font-style: normal; font-family: var(--sans); letter-spacing: 0.2em; margin-top: 8px; color: rgba(255, 255, 255, 0.5); }
-@media (min-width: 1180px) { .music-widget { right: 80px; } }
 
 /* 背景巨字：首页底部描边超大英文缓慢横移 */
 .marquee { position: absolute; left: 0; right: 0; bottom: -3vw; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.08; }
@@ -57,17 +56,22 @@
 .nav-link:hover .nl-en, .nav-link[aria-current="location"] .nl-en { color: var(--accent-soft); letter-spacing: 0.3em; }
 .nav-cta .nl-en { color: rgba(4, 18, 28, 0.6); }
 
-/* 分区内容：进入视野时分层从左滑入 */
-.ak-ready .ak { opacity: 0; }
-.ak-in .ak { opacity: 1; animation: akIn 1s ease both; animation-delay: calc(var(--i, 0) * 90ms); }
+/* 分区内容：进入视野时分层从左滑入，离开视野时反向退出（可逆） */
+.ak-ready .ak {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ak-ready .ak-in .ak { opacity: 1; transform: none; transition-duration: 0.9s; transition-delay: calc(var(--i, 0) * 70ms); }
+.ak-ready .kicker.accent.ak { clip-path: inset(0 100% 0 0); transition-property: opacity, transform, clip-path; transition-timing-function: ease, cubic-bezier(0.16, 1, 0.3, 1), steps(14); }
+.ak-ready .ak-in .kicker.accent.ak { clip-path: inset(0 0 0 0); }
+/* 退出时不等待、反向更快；进入时按顺序依次滑入 */
 @keyframes akIn { from { opacity: 0; transform: translateX(-28px); } }
-.ak-in .kicker.accent { animation: akIn 1s ease both, akType 0.6s steps(14) both; }
-@keyframes akType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   .boot, .shutter { display: none !important; }
   .marquee div { animation: none; }
-  .ak-ready .ak { opacity: 1; }
-  .ak-in .ak, .ak-in .kicker.accent { animation: none; }
+  .ak-ready .ak { opacity: 1; transform: none; clip-path: none; transition: none; }
 }
 @media (max-width: 1100px) and (min-width: 701px) { .nav-link .nl-en { display: none; } }
+

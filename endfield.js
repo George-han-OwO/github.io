@@ -53,15 +53,15 @@
     });
     const io = new IntersectionObserver(
       (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("ak-in");
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.12 },
+        entries.forEach((e) => e.target.classList.toggle("ak-in", e.isIntersecting)),
+      { threshold: 0.08 },
     );
     sections.forEach((s) => io.observe(s));
+    const pill = document.querySelector(".wallpaper-screen");
+    if (pill) {
+      pill.querySelector(".pill")?.classList.add("ak");
+      io.observe(pill);
+    }
   }
 
   // 右侧分区编号：跟随滚动翻牌
