@@ -97,10 +97,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--bg) url("User_/sunset.jpg") center / cover no-repeat;
+  background: var(--bg) url("User_/sunset-live.jpg") center / cover no-repeat;
 }
 .wall::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(8, 12, 18, 0.52); pointer-events: none; }
 .wall > * { position: relative; }
+.wall > .wall-video { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .wall > .wall-video { display: none; } }
 .wallpaper-screen { width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: flex-end; padding-bottom: 48px; }
 .pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 16px 24px; border-radius: 999px; }
 .pill .kicker { font-size: 13px; }
